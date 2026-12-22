@@ -4,11 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>LOOGLE - Buscar imágenes</title>
-
-<!-- LOGO DE LA PESTAÑA -->
-<link rel="icon" type="image/png" href="Assets/Logo.png">
+<title>LOOGLE</title>
+<link rel="icon" href="Assets/Logo.png">
 
 <style>
 * {
@@ -17,253 +14,274 @@
 
 body {
     margin: 0;
-    background: #ffffff;
+    background: white;
     color: #222;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
 }
-
-/* CABECERA */
 
 header {
-    text-align: center;
-    padding: 45px 15px 25px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 25px;
+    gap: 20px;
 }
 
-.main-logo {
+.header-link {
+    color: #333;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.header-link:hover {
+    text-decoration: underline;
+}
+
+.launcher-button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.launcher-button:hover {
+    background: #eee;
+    border-radius: 50%;
+}
+
+.dots {
+    display: grid;
+    grid-template-columns: repeat(3, 5px);
+    gap: 3px;
+}
+
+.dots span {
+    width: 5px;
+    height: 5px;
+    background: #555;
+    border-radius: 50%;
+}
+
+.launcher {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 18px;
+    width: 320px;
+    padding: 15px;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 3px 12px #0003;
+    z-index: 10;
+}
+
+.launcher.open {
     display: block;
-    width: auto;
-    max-width: 310px;
-    max-height: 115px;
-    object-fit: contain;
-    margin: 0 auto 22px;
 }
 
-/* BUSCADOR */
+.apps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
 
-.search-container {
-    width: min(560px, 95%);
-    margin: auto;
+.app {
+    height: 95px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #333;
+    font-size: 12px;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.app:hover {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+}
+
+.app svg {
+    width: 39px;
+    height: 39px;
+}
+
+main {
+    text-align: center;
+    padding-top: 95px;
+}
+
+.logo {
+    width: 310px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 28px;
 }
 
 .search-box {
-    display: flex;
-    align-items: center;
+    width: 570px;
+    max-width: 90%;
     height: 42px;
+    display: flex;
+    margin: 0 auto;
     border: 1px solid #999;
-    background: #fff;
-    padding: 3px 7px;
+    background: white;
 }
 
 .search-box:focus-within {
-    border: 1px solid #4285d4;
+    border-color: #555;
 }
 
 .search-box input {
     flex: 1;
     min-width: 0;
-    border: none;
+    border: 0;
     outline: none;
-    padding: 8px;
+    padding: 0 12px;
     font-size: 16px;
-    font-family: Arial, sans-serif;
 }
 
 .search-button {
-    width: 34px;
-    height: 32px;
-    border: none;
-    background: transparent;
+    width: 45px;
+    border: 0;
+    border-left: 1px solid #ddd;
+    background: #f5f5f5;
     cursor: pointer;
-    padding: 3px;
-}
-
-.search-button img {
-    width: 25px;
-    height: 25px;
-    object-fit: contain;
 }
 
 .search-button:hover {
-    background: #eeeeee;
+    background: #e9e9e9;
 }
 
-/* BOTONES CLÁSICOS */
-
-.buttons {
-    margin-top: 13px;
+.search-button img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
 }
-
-.buttons button {
-    background: linear-gradient(#fafafa, #e9e9e9);
-    border: 1px solid #aaa;
-    border-radius: 2px;
-    padding: 7px 15px;
-    margin: 3px;
-    color: #333;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.buttons button:hover {
-    border-color: #777;
-    background: #e5e5e5;
-}
-
-/* INFORMACIÓN */
-
-.info {
-    width: 100%;
-    border-bottom: 1px solid #eee;
-    padding: 12px 3%;
-    margin-top: 15px;
-    font-size: 12px;
-    color: #777;
-}
-
-/* GALERÍA */
 
 .gallery {
-    width: min(1100px, 95%);
-    margin: 22px auto 60px;
+    max-width: 1000px;
+    margin: 65px auto 30px;
+    padding: 0 15px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 25px;
 }
 
 .image-card {
-    border: 1px solid #ccc;
-    padding: 6px;
-    background: white;
+    border: 1px solid #ddd;
+    padding: 10px;
     cursor: pointer;
-    min-width: 0;
+    background: white;
+    text-align: center;
 }
 
 .image-card:hover {
-    border-color: #777;
-    background: #fafafa;
+    border-color: #888;
+    box-shadow: 0 1px 5px #0002;
 }
 
 .image-card img {
-    display: block;
     width: 100%;
-    height: 260px;
+    height: 230px;
     object-fit: contain;
-    background: #f4f4f4;
+    background: #fafafa;
 }
 
-.image-title {
-    padding: 10px 4px 6px;
-    text-align: center;
+.image-card p {
+    margin: 10px 0 2px;
     font-size: 14px;
-    overflow-wrap: anywhere;
-    color: #1a0dab;
+    color: #333;
 }
 
-/* ESTADOS */
-
-.status {
-    text-align: center;
-    padding: 35px 15px;
-    color: #777;
+.message {
+    grid-column: 1 / -1;
+    color: #666;
     font-size: 14px;
 }
-
-footer {
-    text-align: center;
-    padding: 25px;
-    border-top: 1px solid #ddd;
-    color: #999;
-    font-size: 12px;
-}
-
-/* VISUALIZADOR */
 
 .viewer {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 100;
-    background: rgba(0,0,0,.88);
+    z-index: 20;
+    background: #000d;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 25px;
 }
 
-.viewer.active {
+.viewer.open {
     display: flex;
 }
 
 .viewer-content {
-    background: #fff;
-    width: min(900px, 100%);
-    max-height: 95vh;
-    overflow: auto;
+    max-width: 900px;
+    max-height: 90vh;
+    width: 100%;
+    background: white;
     padding: 15px;
     text-align: center;
-    border: 1px solid #888;
 }
 
-.viewer-image {
-    display: block;
-    width: 100%;
+.viewer-content img {
+    max-width: 100%;
     max-height: 65vh;
     object-fit: contain;
-    background: #eee;
-}
-
-.viewer-title {
-    margin: 15px;
-    font-size: 18px;
-    overflow-wrap: anywhere;
 }
 
 .viewer-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    margin-top: 12px;
 }
 
 .viewer-actions a,
-.viewer-actions button {
-    background: #eee;
+.close-viewer {
+    display: inline-block;
+    padding: 9px 15px;
+    margin: 4px;
     border: 1px solid #aaa;
-    border-radius: 2px;
+    background: #f5f5f5;
     color: #222;
     text-decoration: none;
-    padding: 9px 15px;
-    font-size: 13px;
     cursor: pointer;
+    font-size: 13px;
 }
 
 .viewer-actions a:hover,
-.viewer-actions button:hover {
-    background: #ddd;
+.close-viewer:hover {
+    background: #e5e5e5;
 }
 
-.close {
-    position: fixed;
-    top: 12px;
-    right: 20px;
-    border: none;
-    background: transparent;
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    padding: 30px;
 }
 
-@media(max-width: 600px) {
+@media (max-width: 600px) {
+    main {
+        padding-top: 65px;
+    }
+
+    .logo {
+        width: 240px;
+    }
+
     .gallery {
-        gap: 10px;
+        grid-template-columns: 1fr;
     }
 
-    .image-card img {
-        height: 155px;
-    }
-
-    .main-logo {
-        max-width: 230px;
+    .launcher {
+        right: 8px;
+        width: 290px;
     }
 }
 </style>
@@ -272,365 +290,296 @@ footer {
 <body>
 
 <header>
+    <a class="header-link" href="https://www.google.com/">Google</a>
 
-    <!-- IMAGEN PERSONALIZADA LOOGLE -->
-    <img
-        src="Assets/Loogle.png"
-        class="main-logo"
-        alt="LOOGLE"
-    >
-
-    <!-- BUSCADOR -->
-    <div class="search-container">
-
-        <form class="search-box" id="searchForm">
-
-            <input
-                type="text"
-                id="search"
-                placeholder="Buscar imágenes..."
-                autocomplete="off"
-            >
-
-            <button
-                type="submit"
-                class="search-button"
-                title="Buscar"
-                aria-label="Buscar"
-            >
-                <img src="Assets/Lupa.png" alt="">
-            </button>
-
-        </form>
-
-        <div class="buttons">
-            <button type="button" onclick="performSearch()">
-                Búsqueda LOOGLE
-            </button>
-
-            <button type="button" onclick="clearSearch()">
-                Ver todas
-            </button>
-        </div>
-
-    </div>
-
+    <button class="launcher-button" id="launcherButton"
+        aria-label="Aplicaciones" title="Aplicaciones">
+        <span class="dots">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </span>
+    </button>
 </header>
 
-<div class="info" id="info">
-    Cargando imágenes...
-</div>
+<div class="launcher" id="launcher">
+    <div class="apps">
 
-<main class="gallery" id="gallery"></main>
+        <a class="app" href="https://www.youtube.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <rect x="3" y="8" width="42" height="32" rx="8" fill="#e62117"/>
+                <path d="M20 16 L33 24 L20 32 Z" fill="white"/>
+            </svg>
+            YouTube
+        </a>
 
-<div class="status" id="status"></div>
+        <a class="app" href="https://docs.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <path d="M10 4 H29 L39 14 V44 H10 Z" fill="#4285f4"/>
+                <path d="M29 4 V14 H39" fill="#a1c2fa"/>
+                <path d="M17 23 H32 M17 29 H32 M17 35 H29"
+                    stroke="white" stroke-width="2.5"/>
+            </svg>
+            Docs
+        </a>
 
-<footer>
-    LOOGLE © 2026 - Buscador visual
-</footer>
+        <a class="app" href="https://sheets.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <path d="M10 4 H29 L39 14 V44 H10 Z" fill="#0f9d58"/>
+                <path d="M29 4 V14 H39" fill="#87d5a8"/>
+                <path d="M16 22 H33 V36 H16 Z M16 29 H33 M24 22 V36"
+                    fill="none" stroke="white" stroke-width="2"/>
+            </svg>
+            Sheets
+        </a>
 
-<!-- VISUALIZADOR -->
+        <a class="app" href="https://slides.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <path d="M10 4 H29 L39 14 V44 H10 Z" fill="#f4b400"/>
+                <path d="M29 4 V14 H39" fill="#ffe08a"/>
+                <rect x="16" y="21" width="17" height="14"
+                    fill="none" stroke="white" stroke-width="2"/>
+            </svg>
+            Slides
+        </a>
 
-<div class="viewer" id="viewer">
+        <a class="app" href="https://drive.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <path d="M17 6 H28 L44 34 H33 Z" fill="#ffba00"/>
+                <path d="M17 6 L4 29 L10 39 L23 16 Z" fill="#0f9d58"/>
+                <path d="M10 39 H37 L44 29 H16 Z" fill="#4285f4"/>
+            </svg>
+            Drive
+        </a>
 
-    <button class="close" onclick="closeViewer()">×</button>
+        <a class="app" href="https://maps.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <path d="M24 43 C19 34 9 25 9 18 A15 15 0 1 1 39 18 C39 25 29 34 24 43Z"
+                    fill="#34a853"/>
+                <circle cx="24" cy="18" r="6" fill="#fff"/>
+                <circle cx="24" cy="18" r="3" fill="#4285f4"/>
+            </svg>
+            Maps
+        </a>
 
-    <div class="viewer-content">
+        <a class="app" href="https://calendar.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <rect x="6" y="8" width="36" height="34" rx="4" fill="#4285f4"/>
+                <rect x="6" y="8" width="36" height="10" fill="#1967d2"/>
+                <path d="M15 5 V13 M33 5 V13" stroke="#555" stroke-width="3"/>
+                <text x="24" y="35" text-anchor="middle"
+                    font-size="19" font-weight="bold" fill="white">21</text>
+            </svg>
+            Calendar
+        </a>
 
-        <img
-            class="viewer-image"
-            id="viewerImage"
-            alt="Imagen"
-        >
+        <a class="app" href="https://translate.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <rect x="4" y="7" width="28" height="31" rx="3" fill="#4285f4"/>
+                <rect x="19" y="13" width="25" height="29" rx="3" fill="#34a853"/>
+                <text x="18" y="29" text-anchor="middle"
+                    font-size="17" fill="white">文</text>
+                <text x="32" y="33" text-anchor="middle"
+                    font-size="15" fill="white">A</text>
+            </svg>
+            Traductor
+        </a>
 
-        <div class="viewer-title" id="viewerTitle"></div>
-
-        <div class="viewer-actions">
-
-            <a id="downloadButton" href="#" download>
-                ⬇ Descargar imagen
-            </a>
-
-            <a
-                id="openButton"
-                href="#"
-                target="_blank"
-                rel="noopener"
-            >
-                ↗ Abrir original
-            </a>
-
-            <button onclick="closeViewer()">
-                Cerrar
-            </button>
-
-        </div>
+        <a class="app" href="https://mail.google.com/" target="_blank">
+            <svg viewBox="0 0 48 48">
+                <path d="M5 12 L24 27 L43 12 V38 H5 Z" fill="#fff"
+                    stroke="#ddd" stroke-width="1"/>
+                <path d="M5 12 L24 27 L43 12" fill="none"
+                    stroke="#ea4335" stroke-width="5"/>
+                <path d="M5 12 V38" stroke="#4285f4" stroke-width="5"/>
+                <path d="M43 12 V38" stroke="#34a853" stroke-width="5"/>
+            </svg>
+            Gmail
+        </a>
 
     </div>
-
 </div>
 
+<main>
+    <img class="logo" src="Assets/Loogle.png" alt="LOOGLE">
+
+    <form class="search-box" id="searchForm">
+        <input id="searchInput" type="search"
+            placeholder="Buscar imágenes..." autocomplete="off">
+
+        <button class="search-button" type="submit"
+            aria-label="Buscar">
+            <img src="Assets/Lupa.png" alt="">
+        </button>
+    </form>
+</main>
+
+<section class="gallery" id="gallery">
+    <p class="message">Cargando imágenes de LOOGLE...</p>
+</section>
+
+<div class="viewer" id="viewer">
+    <div class="viewer-content">
+        <h3 id="viewerTitle"></h3>
+        <img id="viewerImage" src="" alt="">
+        <div class="viewer-actions">
+            <a id="downloadImage" href="" download>Descargar imagen</a>
+            <a id="openImage" href="" target="_blank">Abrir original</a>
+            <button class="close-viewer" id="closeViewer">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    LOOGLE - Buscador de imágenes
+</footer>
+
 <script>
-
-// =====================================
-// CONFIGURACIÓN GITHUB
-// =====================================
-
 const GITHUB_USER = "lucasameri2508-byte";
 const REPOSITORY = "LOOGLE";
 const BRANCH = "main";
 const FOLDER = "Imagenes";
 
-// =====================================
-// VARIABLES
-// =====================================
-
-let images = [];
-
 const gallery = document.getElementById("gallery");
-const search = document.getElementById("search");
-const info = document.getElementById("info");
-const status = document.getElementById("status");
+const searchInput = document.getElementById("searchInput");
+const searchForm = document.getElementById("searchForm");
 
-// FORMATOS PERMITIDOS
+let allImages = [];
 
-const formats = [
-    "png",
-    "jpg",
-    "jpeg",
-    "gif",
-    "webp",
-    "svg",
-    "bmp",
-    "avif",
-    "ico"
+const supportedExtensions = [
+    "png", "jpg", "jpeg", "gif",
+    "webp", "bmp", "svg", "avif", "ico"
 ];
 
-// =====================================
-// CARGAR IMÁGENES
-// =====================================
-
 async function loadImages() {
-
-    gallery.innerHTML = "";
-    status.textContent = "Buscando imágenes...";
-    info.textContent = "Conectando con LOOGLE...";
+    const api = `https://api.github.com/repos/${GITHUB_USER}/${REPOSITORY}/contents/${FOLDER}?ref=${BRANCH}`;
 
     try {
-
-        const api =
-        `https://api.github.com/repos/${GITHUB_USER}/${REPOSITORY}/contents/${FOLDER}?ref=${BRANCH}`;
-
         const response = await fetch(api);
 
         if (!response.ok) {
-            throw new Error(
-                "No se pudo acceder a Imagenes. Revisá la configuración de GitHub."
-            );
+            throw new Error("No se pudieron cargar las imágenes.");
         }
 
         const files = await response.json();
 
-        if (!Array.isArray(files)) {
-            throw new Error("La carpeta Imagenes no es válida.");
-        }
+        allImages = files.filter(file => {
+            if (file.type !== "file") return false;
 
-        images = files
+            const extension = file.name.split(".").pop().toLowerCase();
+            return supportedExtensions.includes(extension);
+        });
 
-            .filter(file => file.type === "file")
-
-            .filter(file => {
-                const extension =
-                file.name.split(".").pop().toLowerCase();
-
-                return formats.includes(extension);
-            })
-
-            .map(file => ({
-                name: file.name,
-                title: file.name.replace(/\.[^.]+$/, ""),
-                url: file.download_url
-            }));
-
-        images.sort((a, b) =>
-            a.title.localeCompare(b.title, "es")
-        );
-
-        renderImages(images);
+        showImages(allImages);
 
     } catch (error) {
-
-        status.textContent = "Error: " + error.message;
-        info.textContent = "No se pudieron cargar las imágenes.";
-
+        gallery.innerHTML =
+            '<p class="message">Error cargando imágenes. Revisá la carpeta Imagenes y el repositorio.</p>';
+        console.error(error);
     }
-
 }
 
-// =====================================
-// MOSTRAR IMÁGENES
-// =====================================
-
-function renderImages(list) {
-
+function showImages(images) {
     gallery.innerHTML = "";
 
-    if (list.length === 0) {
-
-        status.textContent = "No se encontraron imágenes.";
-
-        info.textContent = "0 resultados";
-
+    if (images.length === 0) {
+        gallery.innerHTML =
+            '<p class="message">No se encontraron imágenes.</p>';
         return;
-
     }
 
-    status.textContent = "";
-
-    info.textContent =
-    list.length +
-    (list.length === 1
-        ? " imagen encontrada"
-        : " imágenes encontradas");
-
-    list.forEach(image => {
+    images.forEach(file => {
+        const title = file.name.replace(/\.[^/.]+$/, "");
 
         const card = document.createElement("div");
-
         card.className = "image-card";
 
         const img = document.createElement("img");
-
-        img.src = image.url;
-        img.alt = image.title;
+        img.src = file.download_url;
+        img.alt = title;
         img.loading = "lazy";
 
-        const title = document.createElement("div");
-
-        title.className = "image-title";
-        title.textContent = image.title;
+        const name = document.createElement("p");
+        name.textContent = title;
 
         card.appendChild(img);
-        card.appendChild(title);
+        card.appendChild(name);
 
         card.addEventListener("click", () => {
-            openViewer(image);
+            openViewer(title, file.download_url);
         });
 
         gallery.appendChild(card);
-
     });
-
 }
-
-// =====================================
-// BUSCADOR
-// =====================================
 
 function performSearch() {
+    const query = searchInput.value.trim().toLowerCase();
 
-    const query = search.value
-        .toLowerCase()
-        .trim();
+    if (!query) {
+        showImages(allImages);
+        return;
+    }
 
-    const results = images.filter(image => {
+    const results = allImages.filter(file =>
+        file.name.toLowerCase().includes(query)
+    );
 
-        return image.title
-            .toLowerCase()
-            .includes(query);
-
-    });
-
-    renderImages(results);
-
+    showImages(results);
 }
 
-// ENTER Y LUPA
-
-document.getElementById("searchForm")
-.addEventListener("submit", event => {
-
+searchForm.addEventListener("submit", event => {
     event.preventDefault();
-
     performSearch();
-
 });
 
-// BOTÓN VER TODAS
+function openViewer(title, url) {
+    document.getElementById("viewerTitle").textContent = title;
+    document.getElementById("viewerImage").src = url;
+    document.getElementById("downloadImage").href = url;
+    document.getElementById("downloadImage").download = title;
+    document.getElementById("openImage").href = url;
 
-function clearSearch() {
-
-    search.value = "";
-
-    renderImages(images);
-
-}
-
-// =====================================
-// VISUALIZADOR
-// =====================================
-
-function openViewer(image) {
-
-    document.getElementById("viewerImage").src =
-        image.url;
-
-    document.getElementById("viewerImage").alt =
-        image.title;
-
-    document.getElementById("viewerTitle").textContent =
-        image.title;
-
-    document.getElementById("downloadButton").href =
-        image.url;
-
-    document.getElementById("downloadButton").download =
-        image.name;
-
-    document.getElementById("openButton").href =
-        image.url;
-
-    document.getElementById("viewer")
-        .classList.add("active");
-
+    document.getElementById("viewer").classList.add("open");
 }
 
 function closeViewer() {
-
-    document.getElementById("viewer")
-        .classList.remove("active");
-
-    document.getElementById("viewerImage").src = "";
-
+    document.getElementById("viewer").classList.remove("open");
 }
 
-// CERRAR AL TOCAR EL FONDO
+document.getElementById("closeViewer")
+    .addEventListener("click", closeViewer);
 
 document.getElementById("viewer")
-.addEventListener("click", event => {
-
-    if (event.target.id === "viewer") {
-        closeViewer();
-    }
-
-});
-
-// CERRAR CON ESCAPE
+    .addEventListener("click", event => {
+        if (event.target.id === "viewer") {
+            closeViewer();
+        }
+    });
 
 document.addEventListener("keydown", event => {
-
     if (event.key === "Escape") {
         closeViewer();
     }
-
 });
 
-// =====================================
-// INICIAR LOOGLE
-// =====================================
+const launcherButton = document.getElementById("launcherButton");
+const launcher = document.getElementById("launcher");
+
+launcherButton.addEventListener("click", event => {
+    event.stopPropagation();
+    launcher.classList.toggle("open");
+});
+
+launcher.addEventListener("click", event => {
+    event.stopPropagation();
+});
+
+document.addEventListener("click", () => {
+    launcher.classList.remove("open");
+});
 
 loadImages();
-
 </script>
 
 </body>
