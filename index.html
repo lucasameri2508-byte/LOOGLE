@@ -4,7 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOOGLE - Buscador de imágenes</title>
+
+<title>LOOGLE - Buscar imágenes</title>
+
+<!-- LOGO DE LA PESTAÑA -->
+<link rel="icon" type="image/png" href="Assets/Logo.png">
 
 <style>
 * {
@@ -13,102 +17,131 @@
 
 body {
     margin: 0;
-    background: #fff;
+    background: #ffffff;
     color: #222;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
+
+/* CABECERA */
 
 header {
     text-align: center;
-    padding: 38px 15px 25px;
+    padding: 45px 15px 25px;
 }
 
-.logo {
-    font-size: 65px;
-    font-weight: bold;
-    letter-spacing: -5px;
-    margin-bottom: 22px;
+.main-logo {
+    display: block;
+    width: auto;
+    max-width: 310px;
+    max-height: 115px;
+    object-fit: contain;
+    margin: 0 auto 22px;
 }
 
-.logo span:nth-child(1) { color: #4285f4; }
-.logo span:nth-child(2) { color: #ea4335; }
-.logo span:nth-child(3) { color: #fbbc05; }
-.logo span:nth-child(4) { color: #4285f4; }
-.logo span:nth-child(5) { color: #34a853; }
-.logo span:nth-child(6) { color: #ea4335; }
+/* BUSCADOR */
+
+.search-container {
+    width: min(560px, 95%);
+    margin: auto;
+}
 
 .search-box {
     display: flex;
-    width: min(550px, 95%);
-    margin: auto;
-    border: 1px solid #bdbdbd;
-    border-radius: 24px;
-    padding: 10px 16px;
     align-items: center;
-    background: white;
+    height: 42px;
+    border: 1px solid #999;
+    background: #fff;
+    padding: 3px 7px;
 }
 
 .search-box:focus-within {
-    box-shadow: 0 1px 6px #aaa;
+    border: 1px solid #4285d4;
 }
 
 .search-box input {
+    flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
-    flex: 1;
+    padding: 8px;
     font-size: 16px;
-    background: transparent;
-    min-width: 0;
+    font-family: Arial, sans-serif;
 }
 
-.search-icon {
-    font-size: 20px;
-    color: #4285f4;
+.search-button {
+    width: 34px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 3px;
 }
+
+.search-button img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.search-button:hover {
+    background: #eeeeee;
+}
+
+/* BOTONES CLÁSICOS */
 
 .buttons {
-    margin-top: 18px;
+    margin-top: 13px;
 }
 
 .buttons button {
-    background: #f5f5f5;
-    border: 1px solid #eee;
-    padding: 8px 16px;
+    background: linear-gradient(#fafafa, #e9e9e9);
+    border: 1px solid #aaa;
+    border-radius: 2px;
+    padding: 7px 15px;
     margin: 3px;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
     cursor: pointer;
-    border-radius: 3px;
 }
 
 .buttons button:hover {
-    border-color: #aaa;
+    border-color: #777;
+    background: #e5e5e5;
 }
 
+/* INFORMACIÓN */
+
 .info {
-    text-align: center;
+    width: 100%;
+    border-bottom: 1px solid #eee;
+    padding: 12px 3%;
+    margin-top: 15px;
+    font-size: 12px;
     color: #777;
-    font-size: 13px;
-    margin: 15px;
 }
+
+/* GALERÍA */
 
 .gallery {
     width: min(1100px, 95%);
-    margin: 25px auto 60px;
+    margin: 22px auto 60px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
+    gap: 22px;
 }
 
 .image-card {
-    border: 1px solid #ddd;
-    padding: 7px;
-    background: #fff;
+    border: 1px solid #ccc;
+    padding: 6px;
+    background: white;
     cursor: pointer;
-    transition: box-shadow .15s;
     min-width: 0;
 }
 
 .image-card:hover {
-    box-shadow: 0 2px 9px #bbb;
+    border-color: #777;
+    background: #fafafa;
 }
 
 .image-card img {
@@ -116,38 +149,42 @@ header {
     width: 100%;
     height: 260px;
     object-fit: contain;
-    background: #f5f5f5;
+    background: #f4f4f4;
 }
 
 .image-title {
+    padding: 10px 4px 6px;
     text-align: center;
-    font-size: 15px;
-    padding: 12px 4px 7px;
+    font-size: 14px;
     overflow-wrap: anywhere;
+    color: #1a0dab;
 }
+
+/* ESTADOS */
 
 .status {
     text-align: center;
-    padding: 30px;
+    padding: 35px 15px;
     color: #777;
+    font-size: 14px;
 }
 
 footer {
     text-align: center;
+    padding: 25px;
+    border-top: 1px solid #ddd;
     color: #999;
     font-size: 12px;
-    padding: 25px;
-    border-top: 1px solid #eee;
 }
 
 /* VISUALIZADOR */
 
 .viewer {
+    display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.88);
     z-index: 100;
-    display: none;
+    background: rgba(0,0,0,.88);
     align-items: center;
     justify-content: center;
     padding: 20px;
@@ -158,16 +195,17 @@ footer {
 }
 
 .viewer-content {
-    background: white;
+    background: #fff;
     width: min(900px, 100%);
     max-height: 95vh;
     overflow: auto;
     padding: 15px;
     text-align: center;
-    border-radius: 5px;
+    border: 1px solid #888;
 }
 
 .viewer-image {
+    display: block;
     width: 100%;
     max-height: 65vh;
     object-fit: contain;
@@ -175,57 +213,57 @@ footer {
 }
 
 .viewer-title {
-    font-size: 19px;
     margin: 15px;
+    font-size: 18px;
     overflow-wrap: anywhere;
 }
 
 .viewer-actions {
     display: flex;
     justify-content: center;
-    gap: 10px;
     flex-wrap: wrap;
+    gap: 8px;
 }
 
 .viewer-actions a,
 .viewer-actions button {
-    border: 1px solid #ccc;
-    padding: 10px 18px;
-    cursor: pointer;
-    text-decoration: none;
+    background: #eee;
+    border: 1px solid #aaa;
+    border-radius: 2px;
     color: #222;
-    background: #f5f5f5;
-    border-radius: 3px;
-    font-size: 14px;
+    text-decoration: none;
+    padding: 9px 15px;
+    font-size: 13px;
+    cursor: pointer;
 }
 
 .viewer-actions a:hover,
 .viewer-actions button:hover {
-    background: #e5e5e5;
+    background: #ddd;
 }
 
 .close {
     position: fixed;
-    right: 22px;
-    top: 15px;
-    font-size: 35px;
-    color: white;
-    cursor: pointer;
+    top: 12px;
+    right: 20px;
     border: none;
     background: transparent;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
 }
 
-@media (max-width: 600px) {
+@media(max-width: 600px) {
     .gallery {
-        gap: 12px;
+        gap: 10px;
     }
 
     .image-card img {
-        height: 160px;
+        height: 155px;
     }
 
-    .logo {
-        font-size: 52px;
+    .main-logo {
+        max-width: 230px;
     }
 }
 </style>
@@ -234,27 +272,54 @@ footer {
 <body>
 
 <header>
-    <div class="logo">
-        <span>L</span><span>O</span><span>O</span><span>G</span><span>L</span><span>E</span>
+
+    <!-- IMAGEN PERSONALIZADA LOOGLE -->
+    <img
+        src="Assets/Loogle.png"
+        class="main-logo"
+        alt="LOOGLE"
+    >
+
+    <!-- BUSCADOR -->
+    <div class="search-container">
+
+        <form class="search-box" id="searchForm">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Buscar imágenes..."
+                autocomplete="off"
+            >
+
+            <button
+                type="submit"
+                class="search-button"
+                title="Buscar"
+                aria-label="Buscar"
+            >
+                <img src="Assets/Lupa.png" alt="">
+            </button>
+
+        </form>
+
+        <div class="buttons">
+            <button type="button" onclick="performSearch()">
+                Búsqueda LOOGLE
+            </button>
+
+            <button type="button" onclick="clearSearch()">
+                Ver todas
+            </button>
+        </div>
+
     </div>
 
-    <div class="search-box">
-        <input
-            type="text"
-            id="search"
-            placeholder="Buscar imágenes..."
-            autocomplete="off"
-        >
-        <span class="search-icon">🔎</span>
-    </div>
-
-    <div class="buttons">
-        <button onclick="clearSearch()">Búsqueda LOOGLE</button>
-        <button onclick="loadImages()">Ver todas</button>
-    </div>
 </header>
 
-<div class="info" id="info">Cargando imágenes...</div>
+<div class="info" id="info">
+    Cargando imágenes...
+</div>
 
 <main class="gallery" id="gallery"></main>
 
@@ -267,43 +332,58 @@ footer {
 <!-- VISUALIZADOR -->
 
 <div class="viewer" id="viewer">
+
     <button class="close" onclick="closeViewer()">×</button>
 
     <div class="viewer-content">
-        <img class="viewer-image" id="viewerImage" alt="Imagen">
+
+        <img
+            class="viewer-image"
+            id="viewerImage"
+            alt="Imagen"
+        >
 
         <div class="viewer-title" id="viewerTitle"></div>
 
         <div class="viewer-actions">
+
             <a id="downloadButton" href="#" download>
                 ⬇ Descargar imagen
             </a>
 
-            <a id="openButton" href="#" target="_blank" rel="noopener">
+            <a
+                id="openButton"
+                href="#"
+                target="_blank"
+                rel="noopener"
+            >
                 ↗ Abrir original
             </a>
 
             <button onclick="closeViewer()">
                 Cerrar
             </button>
+
         </div>
+
     </div>
+
 </div>
 
 <script>
 
-// ==================================
-// CONFIGURACIÓN DE GITHUB
-// ==================================
+// =====================================
+// CONFIGURACIÓN GITHUB
+// =====================================
 
-const GITHUB_USER = "TU_USUARIO";
+const GITHUB_USER = "lucasameri2508-byte";
 const REPOSITORY = "LOOGLE";
 const BRANCH = "main";
 const FOLDER = "Imagenes";
 
-// ==================================
+// =====================================
 // VARIABLES
-// ==================================
+// =====================================
 
 let images = [];
 
@@ -312,14 +392,23 @@ const search = document.getElementById("search");
 const info = document.getElementById("info");
 const status = document.getElementById("status");
 
+// FORMATOS PERMITIDOS
+
 const formats = [
-    "png", "jpg", "jpeg", "gif",
-    "webp", "svg", "bmp", "avif", "ico"
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "webp",
+    "svg",
+    "bmp",
+    "avif",
+    "ico"
 ];
 
-// ==================================
-// CARGAR IMÁGENES DESDE GITHUB
-// ==================================
+// =====================================
+// CARGAR IMÁGENES
+// =====================================
 
 async function loadImages() {
 
@@ -335,17 +424,28 @@ async function loadImages() {
         const response = await fetch(api);
 
         if (!response.ok) {
-            throw new Error("No se pudo acceder a la carpeta Imagenes. Comprueba el usuario, repositorio y carpeta.");
+            throw new Error(
+                "No se pudo acceder a Imagenes. Revisá la configuración de GitHub."
+            );
         }
 
         const files = await response.json();
 
+        if (!Array.isArray(files)) {
+            throw new Error("La carpeta Imagenes no es válida.");
+        }
+
         images = files
+
             .filter(file => file.type === "file")
+
             .filter(file => {
-                const extension = file.name.split(".").pop().toLowerCase();
+                const extension =
+                file.name.split(".").pop().toLowerCase();
+
                 return formats.includes(extension);
             })
+
             .map(file => ({
                 name: file.name,
                 title: file.name.replace(/\.[^.]+$/, ""),
@@ -364,40 +464,49 @@ async function loadImages() {
         info.textContent = "No se pudieron cargar las imágenes.";
 
     }
+
 }
 
-// ==================================
+// =====================================
 // MOSTRAR IMÁGENES
-// ==================================
+// =====================================
 
 function renderImages(list) {
 
     gallery.innerHTML = "";
 
     if (list.length === 0) {
+
         status.textContent = "No se encontraron imágenes.";
+
         info.textContent = "0 resultados";
+
         return;
+
     }
 
     status.textContent = "";
 
     info.textContent =
-        list.length + (list.length === 1
+    list.length +
+    (list.length === 1
         ? " imagen encontrada"
         : " imágenes encontradas");
 
     list.forEach(image => {
 
         const card = document.createElement("div");
+
         card.className = "image-card";
 
         const img = document.createElement("img");
+
         img.src = image.url;
         img.alt = image.title;
         img.loading = "lazy";
 
         const title = document.createElement("div");
+
         title.className = "image-title";
         title.textContent = image.title;
 
@@ -414,36 +523,60 @@ function renderImages(list) {
 
 }
 
-// ==================================
+// =====================================
 // BUSCADOR
-// ==================================
+// =====================================
 
-search.addEventListener("input", () => {
+function performSearch() {
 
-    const query = search.value.toLowerCase().trim();
+    const query = search.value
+        .toLowerCase()
+        .trim();
 
-    const results = images.filter(image =>
-        image.title.toLowerCase().includes(query)
-    );
+    const results = images.filter(image => {
+
+        return image.title
+            .toLowerCase()
+            .includes(query);
+
+    });
 
     renderImages(results);
 
-});
-
-function clearSearch() {
-    search.value = "";
-    renderImages(images);
 }
 
-// ==================================
+// ENTER Y LUPA
+
+document.getElementById("searchForm")
+.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    performSearch();
+
+});
+
+// BOTÓN VER TODAS
+
+function clearSearch() {
+
+    search.value = "";
+
+    renderImages(images);
+
+}
+
+// =====================================
 // VISUALIZADOR
-// ==================================
+// =====================================
 
 function openViewer(image) {
 
-    document.getElementById("viewerImage").src = image.url;
+    document.getElementById("viewerImage").src =
+        image.url;
 
-    document.getElementById("viewerImage").alt = image.title;
+    document.getElementById("viewerImage").alt =
+        image.title;
 
     document.getElementById("viewerTitle").textContent =
         image.title;
@@ -457,25 +590,32 @@ function openViewer(image) {
     document.getElementById("openButton").href =
         image.url;
 
-    document.getElementById("viewer").classList.add("active");
+    document.getElementById("viewer")
+        .classList.add("active");
 
 }
 
 function closeViewer() {
 
-    document.getElementById("viewer").classList.remove("active");
+    document.getElementById("viewer")
+        .classList.remove("active");
 
     document.getElementById("viewerImage").src = "";
 
 }
 
-document.getElementById("viewer").addEventListener("click", event => {
+// CERRAR AL TOCAR EL FONDO
+
+document.getElementById("viewer")
+.addEventListener("click", event => {
 
     if (event.target.id === "viewer") {
         closeViewer();
     }
 
 });
+
+// CERRAR CON ESCAPE
 
 document.addEventListener("keydown", event => {
 
@@ -485,9 +625,9 @@ document.addEventListener("keydown", event => {
 
 });
 
-// ==================================
-// INICIAR
-// ==================================
+// =====================================
+// INICIAR LOOGLE
+// =====================================
 
 loadImages();
 
