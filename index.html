@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOGLE - Buscador de imágenes</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 38px 15px 25px;
+}
+
+.logo {
+    font-size: 65px;
+    font-weight: bold;
+    letter-spacing: -5px;
+    margin-bottom: 22px;
+}
+
+.logo span:nth-child(1) { color: #4285f4; }
+.logo span:nth-child(2) { color: #ea4335; }
+.logo span:nth-child(3) { color: #fbbc05; }
+.logo span:nth-child(4) { color: #4285f4; }
+.logo span:nth-child(5) { color: #34a853; }
+.logo span:nth-child(6) { color: #ea4335; }
+
+.search-box {
+    display: flex;
+    width: min(550px, 95%);
+    margin: auto;
+    border: 1px solid #bdbdbd;
+    border-radius: 24px;
+    padding: 10px 16px;
+    align-items: center;
+    background: white;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 1px 6px #aaa;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 16px;
+    background: transparent;
+    min-width: 0;
+}
+
+.search-icon {
+    font-size: 20px;
+    color: #4285f4;
+}
+
+.buttons {
+    margin-top: 18px;
+}
+
+.buttons button {
+    background: #f5f5f5;
+    border: 1px solid #eee;
+    padding: 8px 16px;
+    margin: 3px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.buttons button:hover {
+    border-color: #aaa;
+}
+
+.info {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin: 15px;
+}
+
+.gallery {
+    width: min(1100px, 95%);
+    margin: 25px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.image-card {
+    border: 1px solid #ddd;
+    padding: 7px;
+    background: #fff;
+    cursor: pointer;
+    transition: box-shadow .15s;
+    min-width: 0;
+}
+
+.image-card:hover {
+    box-shadow: 0 2px 9px #bbb;
+}
+
+.image-card img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: #f5f5f5;
+}
+
+.image-title {
+    text-align: center;
+    font-size: 15px;
+    padding: 12px 4px 7px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 25px;
+    border-top: 1px solid #eee;
+}
+
+/* VISUALIZADOR */
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.viewer.active {
+    display: flex;
+}
+
+.viewer-content {
+    background: white;
+    width: min(900px, 100%);
+    max-height: 95vh;
+    overflow: auto;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.viewer-image {
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    background: #eee;
+}
+
+.viewer-title {
+    font-size: 19px;
+    margin: 15px;
+    overflow-wrap: anywhere;
+}
+
+.viewer-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.viewer-actions a,
+.viewer-actions button {
+    border: 1px solid #ccc;
+    padding: 10px 18px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #222;
+    background: #f5f5f5;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.viewer-actions a:hover,
+.viewer-actions button:hover {
+    background: #e5e5e5;
+}
+
+.close {
+    position: fixed;
+    right: 22px;
+    top: 15px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        gap: 12px;
+    }
+
+    .image-card img {
+        height: 160px;
+    }
+
+    .logo {
+        font-size: 52px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span>L</span><span>O</span><span>O</span><span>G</span><span>L</span><span>E</span>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Buscar imágenes..."
+            autocomplete="off"
+        >
+        <span class="search-icon">🔎</span>
+    </div>
+
+    <div class="buttons">
+        <button onclick="clearSearch()">Búsqueda LOOGLE</button>
+        <button onclick="loadImages()">Ver todas</button>
+    </div>
+</header>
+
+<div class="info" id="info">Cargando imágenes...</div>
+
+<main class="gallery" id="gallery"></main>
+
+<div class="status" id="status"></div>
+
+<footer>
+    LOOGLE © 2026 - Buscador visual
+</footer>
+
+<!-- VISUALIZADOR -->
+
+<div class="viewer" id="viewer">
+    <button class="close" onclick="closeViewer()">×</button>
+
+    <div class="viewer-content">
+        <img class="viewer-image" id="viewerImage" alt="Imagen">
+
+        <div class="viewer-title" id="viewerTitle"></div>
+
+        <div class="viewer-actions">
+            <a id="downloadButton" href="#" download>
+                ⬇ Descargar imagen
+            </a>
+
+            <a id="openButton" href="#" target="_blank" rel="noopener">
+                ↗ Abrir original
+            </a>
+
+            <button onclick="closeViewer()">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+// ==================================
+// CONFIGURACIÓN DE GITHUB
+// ==================================
+
+const GITHUB_USER = "TU_USUARIO";
+const REPOSITORY = "LOOGLE";
+const BRANCH = "main";
+const FOLDER = "Imagenes";
+
+// ==================================
+// VARIABLES
+// ==================================
+
+let images = [];
+
+const gallery = document.getElementById("gallery");
+const search = document.getElementById("search");
+const info = document.getElementById("info");
+const status = document.getElementById("status");
+
+const formats = [
+    "png", "jpg", "jpeg", "gif",
+    "webp", "svg", "bmp", "avif", "ico"
+];
+
+// ==================================
+// CARGAR IMÁGENES DESDE GITHUB
+// ==================================
+
+async function loadImages() {
+
+    gallery.innerHTML = "";
+    status.textContent = "Buscando imágenes...";
+    info.textContent = "Conectando con LOOGLE...";
+
+    try {
+
+        const api =
+        `https://api.github.com/repos/${GITHUB_USER}/${REPOSITORY}/contents/${FOLDER}?ref=${BRANCH}`;
+
+        const response = await fetch(api);
+
+        if (!response.ok) {
+            throw new Error("No se pudo acceder a la carpeta Imagenes. Comprueba el usuario, repositorio y carpeta.");
+        }
+
+        const files = await response.json();
+
+        images = files
+            .filter(file => file.type === "file")
+            .filter(file => {
+                const extension = file.name.split(".").pop().toLowerCase();
+                return formats.includes(extension);
+            })
+            .map(file => ({
+                name: file.name,
+                title: file.name.replace(/\.[^.]+$/, ""),
+                url: file.download_url
+            }));
+
+        images.sort((a, b) =>
+            a.title.localeCompare(b.title, "es")
+        );
+
+        renderImages(images);
+
+    } catch (error) {
+
+        status.textContent = "Error: " + error.message;
+        info.textContent = "No se pudieron cargar las imágenes.";
+
+    }
+}
+
+// ==================================
+// MOSTRAR IMÁGENES
+// ==================================
+
+function renderImages(list) {
+
+    gallery.innerHTML = "";
+
+    if (list.length === 0) {
+        status.textContent = "No se encontraron imágenes.";
+        info.textContent = "0 resultados";
+        return;
+    }
+
+    status.textContent = "";
+
+    info.textContent =
+        list.length + (list.length === 1
+        ? " imagen encontrada"
+        : " imágenes encontradas");
+
+    list.forEach(image => {
+
+        const card = document.createElement("div");
+        card.className = "image-card";
+
+        const img = document.createElement("img");
+        img.src = image.url;
+        img.alt = image.title;
+        img.loading = "lazy";
+
+        const title = document.createElement("div");
+        title.className = "image-title";
+        title.textContent = image.title;
+
+        card.appendChild(img);
+        card.appendChild(title);
+
+        card.addEventListener("click", () => {
+            openViewer(image);
+        });
+
+        gallery.appendChild(card);
+
+    });
+
+}
+
+// ==================================
+// BUSCADOR
+// ==================================
+
+search.addEventListener("input", () => {
+
+    const query = search.value.toLowerCase().trim();
+
+    const results = images.filter(image =>
+        image.title.toLowerCase().includes(query)
+    );
+
+    renderImages(results);
+
+});
+
+function clearSearch() {
+    search.value = "";
+    renderImages(images);
+}
+
+// ==================================
+// VISUALIZADOR
+// ==================================
+
+function openViewer(image) {
+
+    document.getElementById("viewerImage").src = image.url;
+
+    document.getElementById("viewerImage").alt = image.title;
+
+    document.getElementById("viewerTitle").textContent =
+        image.title;
+
+    document.getElementById("downloadButton").href =
+        image.url;
+
+    document.getElementById("downloadButton").download =
+        image.name;
+
+    document.getElementById("openButton").href =
+        image.url;
+
+    document.getElementById("viewer").classList.add("active");
+
+}
+
+function closeViewer() {
+
+    document.getElementById("viewer").classList.remove("active");
+
+    document.getElementById("viewerImage").src = "";
+
+}
+
+document.getElementById("viewer").addEventListener("click", event => {
+
+    if (event.target.id === "viewer") {
+        closeViewer();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeViewer();
+    }
+
+});
+
+// ==================================
+// INICIAR
+// ==================================
+
+loadImages();
+
+</script>
+
+</body>
+</html>
